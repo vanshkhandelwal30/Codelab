@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-900: #1e3a8a;
+  
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-xl;
+  }
+  
+  .dark .glass-panel {
+    @apply bg-gray-900/70 border-gray-700/40;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body {
+  @apply font-sans antialiased text-gray-800 bg-gray-50;
+}
+
+.dark body {
+  @apply text-gray-100 bg-gray-950;
+}
+
+/* Markdown prose styling */
+.prose {
+  @apply text-sm leading-relaxed;
+}
+.prose p {
+  @apply mb-2;
+}
+.prose a {
+  @apply text-brand-600 hover:underline font-medium;
+}
+.prose strong {
+  @apply font-semibold text-gray-900;
+}
+.dark .prose strong {
+  @apply text-gray-100;
+}
+.prose ul {
+  @apply list-disc pl-4 mb-2;
+}
+.prose ol {
+  @apply list-decimal pl-4 mb-2;
+}
+.prose code {
+  @apply bg-gray-100 px-1 py-0.5 rounded text-xs font-mono text-pink-600;
+}
+.dark .prose code {
+  @apply bg-gray-800 text-pink-400;
+}
